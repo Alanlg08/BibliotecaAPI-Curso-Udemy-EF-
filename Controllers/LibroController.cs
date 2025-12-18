@@ -3,13 +3,15 @@ using BibliotecaAPI.Datos;
 using BibliotecaAPI.DTOs.Autor;
 using BibliotecaAPI.DTOs.Libro;
 using BibliotecaAPI.Entidades;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace BibliotecaAPI.Controllers
 {
     [ApiController]
-    [Route("api/-libros")]
+    [Route("api/libros")]
+    [Authorize]
     public class LibroController : ControllerBase
     {
         private readonly AppDBContext context;

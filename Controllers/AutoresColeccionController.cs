@@ -2,6 +2,7 @@
 using BibliotecaAPI.Datos;
 using BibliotecaAPI.DTOs.Autor;
 using BibliotecaAPI.Entidades;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,6 +10,8 @@ namespace BibliotecaAPI.Controllers
 {
     [ApiController]
     [Route("api/autores-coleccion")]
+    //CON EL Authorize YA NO SE PUEDE CONSUMIR LAS ACCIONES DEL CONTRLADOR, SI SOLAMENTE SE QUIERE PROTEGER UN ENDPOINT, SOLAMENTE SERIA PONERLE Authorize A ESE ENDPOINT
+    [Authorize]
     public class AutoresColeccionController : ControllerBase
     {
         private readonly AppDBContext context;

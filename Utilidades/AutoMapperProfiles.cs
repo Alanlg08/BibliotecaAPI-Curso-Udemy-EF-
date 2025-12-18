@@ -47,7 +47,9 @@ namespace BibliotecaAPI.Utilidades
                 .MapFrom(dto => new Libro { Titulo = dto.Titulo }));
 
             CreateMap<ComentarioCreateDTO, Comentario>();
-            CreateMap<Comentario, ComentarioDTO>();
+            CreateMap<Comentario, ComentarioDTO>()
+                .ForMember(ent => ent.UsuarioEmail, config => config
+                .MapFrom(dto => dto.Usuario!.Email));
             CreateMap<ComentarioPatchDTO, Comentario>().ReverseMap();
 
         }

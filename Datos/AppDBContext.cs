@@ -1,13 +1,19 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using BibliotecaAPI.Entidades;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace BibliotecaAPI.Datos
 {
-    public class AppDBContext : DbContext
+    public class AppDBContext : IdentityDbContext
     {
         public AppDBContext(DbContextOptions options) : base(options)
         {
             
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
         }
         public DbSet<Autor> Autores { get; set; }
         public DbSet<Libro> Libros { get; set; }
